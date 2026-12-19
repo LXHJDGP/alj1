@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>合成大珑箐</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- Curated 10-photo background gallery collage (defaults to non-AIGC set) -->
+    <div class="bg-collage" aria-hidden="true">
+      <figure class="bg-photo p-l1"><img data-bg-slot="0" src="./assets/bg_safe_0.jpg" alt="" /></figure>
+      <figure class="bg-photo p-l2"><img data-bg-slot="1" src="./assets/bg_safe_1.jpg" alt="" /></figure>
+      <figure class="bg-photo p-l3"><img data-bg-slot="2" src="./assets/bg_safe_5.jpg" alt="" /></figure>
+      <figure class="bg-photo p-l4"><img data-bg-slot="3" src="./assets/bg_safe_6.jpg" alt="" /></figure>
+      <figure class="bg-photo p-l5"><img data-bg-slot="4" src="./assets/bg_safe_2.jpg" alt="" /></figure>
+
+      <figure class="bg-photo p-r1"><img data-bg-slot="5" src="./assets/bg_safe_3.jpg" alt="" /></figure>
+      <figure class="bg-photo p-r2"><img data-bg-slot="6" src="./assets/bg_safe_4.jpg" alt="" /></figure>
+      <figure class="bg-photo p-r3"><img data-bg-slot="7" src="./assets/bg_safe_7.jpg" alt="" /></figure>
+      <figure class="bg-photo p-r4"><img data-bg-slot="8" src="./assets/bg_safe_8.jpg" alt="" /></figure>
+      <figure class="bg-photo p-r5"><img data-bg-slot="9" src="./assets/bg_safe_9.jpg" alt="" /></figure>
+
+      <div class="bg-veil"></div>
+    </div>
+
+    <button id="bg-toggle" type="button" class="bg-toggle safe" title="切换背景图集">背景：无AIGC</button>
+
+    <main class="shell">
+      <header class="hud">
+        <div class="brand">
+          <div class="brand-title">合成大珑箐</div>
+          <div class="hairpin-dots" aria-hidden="true">
+            <span class="hp-blue"></span>
+            <span class="hp-green"></span>
+            <span class="hp-yellow"></span>
+            <span class="hp-pink"></span>
+          </div>
+        </div>
+        <div class="score-group">
+          <div class="score-card">
+            <span class="label">得分</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="score-card best">
+            <span class="label">最高</span>
+            <strong id="best">0</strong>
+          </div>
+          <div class="score-card next-card">
+            <span class="label">下一个</span>
+            <img id="next-img" alt="下一个" />
+          </div>
+        </div>
+      </header>
+
+      <section class="mode-bar" aria-label="形状模式切换">
+        <button id="mode-cutout" type="button" class="mode-pill active">硬脸！</button>
+        <button id="mode-circle" type="button" class="mode-pill">圆脸！</button>
+      </section>
+
+      <section class="arena-wrap">
+        <canvas id="game" width="440" height="620" aria-label="合成大珑箐游戏画布"></canvas>
+
+        <div id="gameover-overlay" class="overlay" hidden>
+          <div class="modal">
+            <img id="modal-img" class="modal-avatar" src="./assets/circle_10.jpg" alt="鹰！击！长！空！" />
+            <h2 id="modal-title">装不下了，绷不住</h2>
+            <p class="modal-score">本局得分 <strong id="final-score">0</strong></p>
+            <p class="modal-best" id="modal-record">最高纪录 0</p>
+            <button id="retry-btn" type="button" class="btn primary">再来一局</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <button id="shake-btn" type="button" class="btn">摇一摇（<span id="shake-cd">就绪</span>）</button>
+        <button id="sound-btn" type="button" class="btn">音效：开</button>
+        <button id="restart-btn" type="button" class="btn">重开</button>
+      </section>
+
+      <section class="evo-bar" aria-label="含箐量">
+        <div class="evo-title">含箐量</div>
+        <div id="evo-list" class="evo-list"></div>
+      </section>
+    </main>
+
+    <script src="./matter.min.js"></script>
+    <script src="./game.js"></script>
+  </body>
+</html>
